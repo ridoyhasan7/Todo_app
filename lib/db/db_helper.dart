@@ -6,8 +6,7 @@ import 'package:todo_app/models/data_model.dart';
 class DBHelper {
   static Database? _db;
 
-
-Future <Database> get database async{
+ Future <Database> get database async{
   if(_db !=null) return _db! ;
   _db = await initDB();
   return _db!;
@@ -18,11 +17,11 @@ Future <Database> get database async{
     return await openDatabase(path, version: 1,
     onCreate: (db, version) async {
       await db.execute('''
-        'CREATE TABLE todos(
+        CREATE TABLE todos(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
          title TEXT,
           subtitle TEXT,
-           isDone INTEGER)'
+           isDone INTEGER)
       ''');
     },
      );
@@ -36,7 +35,7 @@ Future <Database> get database async{
   Future <List<Todo>> getTodo() async{
     final db = await database;
     final List<Map<String , dynamic>> maps = await db.query('todos');
-    return List.generate(maps.length, (i) => Todo.from(maps[i]));
+    return List.generate(maps.length, (i) => Todo.fromMap(maps[i]));
   }
 
   Future <void> deleteTodo (int id) async{

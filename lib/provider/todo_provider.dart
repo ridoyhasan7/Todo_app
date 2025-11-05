@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:todo_app/db/db_helper.dart';
 import 'package:todo_app/models/data_model.dart';
@@ -8,19 +10,26 @@ class TodoProvider extends ChangeNotifier{
 
   List <Todo> get todos => _todos ;
 
+  bool isDone = false ;
+
+  void toggleDone (Todo todo){
+    isDone = !isDone;
+    notifyListeners();
+  }
+
   Future<void> fetchTodo() async{
-    _todos = await DBHelper().getTodo();
+    _todos = await dbhelper.getTodo();
     notifyListeners();
   }
 
   Future <void> addTodo( String title , String subtitle) async{
     final newTodo = Todo(title: title, subtitle: subtitle);
-    await DBHelper().insertTodo(newTodo);
+    await dbhelper.insertTodo(newTodo);
     await fetchTodo();
   }
 
   Future <void> deleteTodo (int id) async{
-    await DBHelper().deleteTodo(id);
+    await dbhelper.deleteTodo(id);
     await fetchTodo();
   }
 
